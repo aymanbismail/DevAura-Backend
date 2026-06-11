@@ -1,0 +1,24 @@
+<?php
+
+use App\Http\Controllers\Auth\WebsiteAuthController;
+use Illuminate\Support\Facades\Route;
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider and all of them will
+| be assigned to the "web" middleware group. Make something great!
+|
+*/
+
+Route::get('/', function () {
+    return view('welcome');
+});
+
+Route::prefix('website/auth')->group(function () {
+    Route::get('/google', [WebsiteAuthController::class, 'redirectToGoogle'])->name('google.redirect');
+    Route::get('/google/callback', [WebsiteAuthController::class, 'handleGoogleCallback'])->name('google.callback');
+});
